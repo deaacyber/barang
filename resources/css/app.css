@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+    --color-primary: #3b82f6;
+    --color-secondary: #10b981;
+    --color-danger: #ef4444;
+    --color-warning: #f59e0b;
+    --color-pro_blue: #00a3e0;
+    --color-pro_navy: #1a2a40;
+    --color-pro_green: #d4f1f4;
+    --color-pro_accent: #0cc994;
+
+    --background-image-pro-gradient: linear-gradient(135deg, #1a2a40 0%, #00a3e0 100%);
+}
+
+@layer base {
+    *, ::after, ::before, ::backdrop, ::file-selector-button {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        border: 0 solid;
+    }
+        html, :host {
+        line-height: 1.5;
+        -webkit-text-size-adjust: 100%;
+        tab-size: 4;
+        font-family: var(--font-sans);
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    body {
+        @apply bg-gray-100;
+    }
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Print Styles */
+@media print {
+    /* Hide navigation elements during print */
+    header,
+    footer,
+    #sidebar-menu,
+    #menu-overlay,
+    .no-print,
+    .print\:hidden {
+        display: none !important;
+    }
+
+    /* Reset main content positioning so it prints from top */
+    main {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        margin: 0 !important;
+    }
+
+    body {
+        background: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Struk (receipt) specific print - used on other pages */
+    .struk-print-mode body * {
+        visibility: hidden;
+    }
+
+    .struk-print-mode .struk,
+    .struk-print-mode .struk * {
+        visibility: visible;
+    }
+
+    .struk-print-mode .struk {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100mm;
+        font-size: 12px;
+    }
+}
+
+/* Container Background Utama */
+.login-bg-container {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image: url('/public/img/bg.jpeg'); /* Sesuaikan path file bg.png Anda */
+    background-size: cover;
+    background-position: center;
+}
+
+/* State saat tombol diklik (berubah jadi GIF) */
+.login-bg-container.loading-state {
+    background-image: url('/public/img/load.gif'); /* Sesuaikan path file load.gif Anda */
+}
+
+/* Overlay Gelap Halus */
+.bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 100%);
+    z-index: 1;
+}
+
+/* Glass Card yang Dipertajam */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05); /* Lebih transparan */
+    backdrop-filter: blur(5px); /* Blur lebih kuat & warna lebih keluar */
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 2.5rem; /* Lebih membulat */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 10;
+    transition: all 0.5s ease;
+}
+
+/* Input Glass Style */
+.input-glass {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(5px);
+    color: white;
+}
+
+.input-glass::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.input-glass:focus {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+}
